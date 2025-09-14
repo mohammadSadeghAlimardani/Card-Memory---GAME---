@@ -1,0 +1,154 @@
+@font-face {
+    font-family: "WorkSans-Regular";
+    src: url("./fonts/WorkSans-Regular.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Exo2-Regular";
+    src: url("./fonts/Exo2-Regular.ttf") format("truetype");
+}
+
+main {
+    font-family: "WorkSans-Regular";
+}
+
+.game {
+    width: 100%;
+    height: 100vh;
+    background: #67b26f; /* fallback for old browsers */
+    background: -webkit-linear-gradient(
+        to right,
+        #4ca2cd,
+        #67b26f
+    ); /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(
+        to right,
+        #4ca2cd,
+        #67b26f
+    ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    display: grid;
+    place-items: center;
+}
+
+.game-center {
+    text-align: center;
+    max-width: 567px;
+}
+@media screen and (max-width: 567px) {
+    .game-center {
+        max-width: 300px;
+    }
+}
+
+h1.title {
+    line-height: 1.25;
+    color: var(--primary-600);
+    font-weight: bold;
+    margin: 1.5rem 0;
+}
+
+.countdown {
+    font-size: 2rem;
+    color: var(--light-200);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.cards {
+    perspective: 1000px;
+    display: grid;
+    justify-items: center;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25rem;
+}
+
+.single-card {
+    transform-style: preserve-3d;
+    cursor: pointer;
+    position: relative;
+    width: 7.5rem;
+    height: 5rem;
+    position: relative;
+    box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s;
+}
+@media screen and (max-width: 567px) {
+    .single-card {
+        width: 100%;
+        height: 3rem;
+    }
+}
+.single-card.rotated {
+    transform: rotateY(180deg);
+}
+.single-card div {
+    backface-visibility: hidden;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+}
+.single-card .front {
+    background-color: white;
+}
+.single-card .front svg {
+    font-size: 2.5rem;
+    color: var(--success-500);
+}
+.single-card .back {
+    transform: rotateY(180deg);
+}
+.single-card .back img {
+    width: 100%;
+    height: 100%;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: grid;
+    place-items: center;
+    transform: scale(0);
+    transition: all 0.5s;
+}
+.modal.show-modal {
+    transform: scale(1);
+}
+.modal-center {
+    border-radius: 0.5rem;
+    max-width: 300px;
+    text-align: center;
+    margin: 0 auto;
+    background-color: white;
+    padding: 1.5rem;
+}
+.modal-center p {
+    font-family: "Exo2-Regular";
+
+    font-size: 1.5rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+.modal-center ul {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.modal-center ul li {
+    color: rgb(244, 244, 19);
+    font-size: 2rem;
+}
