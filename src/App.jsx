@@ -12,7 +12,7 @@ import countdownAudio from "./audios/countdown.mp3";
 const App = () => {
     const [images, setImages] = useState([]);
     const [showModal, setShowModal] = useState(false);
-    const [countdown, setCountdown] = useState(35);
+    const [countdown, setCountdown] = useState(45);
     const [isWin, setIsWin] = useState(false);
 
     const countdownAudioref = useRef(null);
